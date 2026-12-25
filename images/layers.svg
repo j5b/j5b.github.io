@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92" fill="none" stroke="#2654b8" stroke-linejoin="round">
+  <desc>A grid split into four shards for parallel computation.</desc>
+  <defs>
+    <g id="shard">
+      <rect width="22" height="22"/>
+      <path stroke-width=".64" d="M5.5 0v22M11 0v22M16.5 0v22M0 5.5h22M0 11h22M0 16.5h22"/>
+    </g>
+    <g id="plane" transform="matrix(1 .43 -1 .43 60 0)">
+      <use href="#shard"/>
+      <use href="#shard" x="28"/>
+      <use href="#shard" y="28"/>
+      <use href="#shard" x="28" y="28"/>
+    </g>
+    <clipPath id="strip">
+      <path d="M0 1 60 27 120 1V100H0Z"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(0 43)" clip-path="url(#strip)"><use href="#plane"/></g>
+  <g transform="translate(0 24)" clip-path="url(#strip)"><use href="#plane"/></g>
+  <use href="#plane" y="5"/>
+</svg>

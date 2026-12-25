@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92" fill="none" stroke="#2654b8" stroke-linejoin="round">
+  <desc>Eight meridian ellipses and thirty dots for the eight dimensions and thirty issues in the evaluation.</desc>
+  <g transform="translate(60 46) rotate(-23.4)">
+    <circle r="36"/>
+    <ellipse rx="3.53" ry="36"/>
+    <ellipse rx="10.45" ry="36"/>
+    <ellipse rx="16.97" ry="36"/>
+    <ellipse rx="22.84" ry="36"/>
+    <ellipse rx="27.83" ry="36"/>
+    <ellipse rx="31.75" ry="36"/>
+    <ellipse rx="34.45" ry="36"/>
+    <ellipse rx="35.83" ry="36"/>
+    <path d="M0 -45V45M-36 0H36"/>
+    <path d="M-8.01 -35.10h16.02"/>
+    <path d="M-15.62 -32.43h31.24"/>
+    <path d="M-22.45 -28.15h44.89"/>
+    <path d="M-28.15 -22.45h56.29"/>
+    <path d="M-32.43 -15.62h64.87"/>
+    <path d="M-35.10 -8.01h70.19"/>
+    <path d="M-35.10 8.01h70.19"/>
+    <path d="M-32.43 15.62h64.87"/>
+    <path d="M-28.15 22.45h56.29"/>
+    <path d="M-22.45 28.15h44.89"/>
+    <path d="M-15.62 32.43h31.24"/>
+    <path d="M-8.01 35.10h16.02"/>
+    <g fill="#2654b8" stroke="none">
+      <circle transform="rotate(6)" cy="-41" r="1.2"/>
+      <circle transform="rotate(18)" cy="-41" r="1.2"/>
+      <circle transform="rotate(30)" cy="-41" r="1.2"/>
+      <circle transform="rotate(42)" cy="-41" r="1.2"/>
+      <circle transform="rotate(54)" cy="-41" r="1.2"/>
+      <circle transform="rotate(66)" cy="-41" r="1.2"/>
+      <circle transform="rotate(78)" cy="-41" r="1.2"/>
+      <circle transform="rotate(90)" cy="-41" r="1.2"/>
+      <circle transform="rotate(102)" cy="-41" r="1.2"/>
+      <circle transform="rotate(114)" cy="-41" r="1.2"/>
+      <circle transform="rotate(126)" cy="-41" r="1.2"/>
+      <circle transform="rotate(138)" cy="-41" r="1.2"/>
+      <circle transform="rotate(150)" cy="-41" r="1.2"/>
+      <circle transform="rotate(162)" cy="-41" r="1.2"/>
+      <circle transform="rotate(174)" cy="-41" r="1.2"/>
+      <circle transform="rotate(186)" cy="-41" r="1.2"/>
+      <circle transform="rotate(198)" cy="-41" r="1.2"/>
+      <circle transform="rotate(210)" cy="-41" r="1.2"/>
+      <circle transform="rotate(222)" cy="-41" r="1.2"/>
+      <circle transform="rotate(234)" cy="-41" r="1.2"/>
+      <circle transform="rotate(246)" cy="-41" r="1.2"/>
+      <circle transform="rotate(258)" cy="-41" r="1.2"/>
+      <circle transform="rotate(270)" cy="-41" r="1.2"/>
+      <circle transform="rotate(282)" cy="-41" r="1.2"/>
+      <circle transform="rotate(294)" cy="-41" r="1.2"/>
+      <circle transform="rotate(306)" cy="-41" r="1.2"/>
+      <circle transform="rotate(318)" cy="-41" r="1.2"/>
+      <circle transform="rotate(330)" cy="-41" r="1.2"/>
+      <circle transform="rotate(342)" cy="-41" r="1.2"/>
+      <circle transform="rotate(354)" cy="-41" r="1.2"/>
+    </g>
+  </g>
+</svg>
