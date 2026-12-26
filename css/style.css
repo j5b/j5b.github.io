@@ -118,8 +118,8 @@ a:hover { text-decoration: underline 1px currentColor; }
   border: 0;
   background: transparent;
   color: var(--ink);
-  padding: .65rem;
-  margin: 0 -.65rem;
+  padding: 12px;
+  margin: 0 -12px;
   cursor: pointer;
 }
 .theme-toggle:hover { color: var(--blue); }
@@ -157,12 +157,13 @@ a:hover { text-decoration: underline 1px currentColor; }
 }
 .role a { white-space: nowrap; }
 .link-row {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: .25rem 1.65rem;
   margin-top: 1rem;
 }
-#email {
+.link-row button {
   appearance: none;
   font-family: inherit;
   padding: 0;
@@ -171,16 +172,39 @@ a:hover { text-decoration: underline 1px currentColor; }
   color: var(--blue);
   cursor: pointer;
 }
-#email:hover { text-decoration: underline; text-underline-offset: .18em; }
-.link-row li:has(#contact) { flex-basis: 100%; grid-column: 1 / -1; }
+.link-row button:hover { text-decoration: underline; text-underline-offset: .18em; }
 .link-row :is(a, button), .section-heading a, .site-footer a {
   display: inline-flex;
   align-items: center;
   gap: .48rem;
   font-size: 1rem;
   font-weight: 500;
-  min-height: 2.4rem;
+  min-height: 2.75rem;
 }
+#email-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  width: max-content;
+  max-width: 100%;
+  padding-inline: .75rem .4rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+#contact {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  user-select: text;
+  padding-inline: .5rem;
+  margin-inline: -.5rem;
+}
+#email-panel :focus-visible { outline-offset: -4px; border-radius: .5rem; }
+#copy-email { min-width: 4rem; justify-content: center; }
 .portrait {
   display: grid;
   place-items: center;
@@ -202,7 +226,7 @@ a:hover { text-decoration: underline 1px currentColor; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .highlights .external { transition: transform .2s; }
-  .highlights a:hover .external { transform: translate(.15rem,-.15rem); }
+  .highlights li:hover .external { transform: translate(.15rem,-.15rem); }
 }
 
 /* Biography */
@@ -270,7 +294,8 @@ a:hover { text-decoration: underline 1px currentColor; }
 }
 .section-heading { margin-bottom: .45rem; }
 .section-heading a { font-size: .95rem; }
-.highlights a {
+.highlights li {
+  position: relative;
   display: grid;
   grid-template-columns: 8rem 1fr auto;
   align-items: center;
@@ -278,7 +303,7 @@ a:hover { text-decoration: underline 1px currentColor; }
   padding-block: 1.5rem;
   color: var(--body);
 }
-.highlights li:last-child a { padding-bottom: 0; }
+.highlights li:last-child { padding-bottom: 0; }
 .highlights h3 {
   margin: .5rem 0 .38rem;
   font-size: 1.65rem;
@@ -289,8 +314,14 @@ a:hover { text-decoration: underline 1px currentColor; }
 .highlights p { max-width: 42rem; }
 .phrase { display: inline-block; }
 .highlights li + li { border-top: 1px solid var(--line); }
-.highlights a:hover { text-decoration: none; }
-.highlights a:is(:hover,:focus-visible) h3 { color: var(--blue); }
+.highlights h3 a { color: inherit; }
+.highlights h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.highlights h3 a:is(:hover, :focus-visible) { color: var(--blue); text-decoration: none; }
 .highlights .external { color: var(--blue); width: 1.25rem; height: 1.25rem; }
 .venue { color: var(--blue); font-size: .925rem; font-weight: 500; font-variant-numeric: lining-nums; }
 
@@ -303,6 +334,22 @@ a:hover { text-decoration: underline 1px currentColor; }
 .site-footer a { color: inherit; font-size: inherit; }
 .site-footer svg { width: 1rem; }
 
+/* Missing pages */
+.not-found { padding: 2rem 0 4rem; }
+.signature {
+  color: var(--ink);
+  font: 440 1.8rem/1.2 var(--serif);
+  letter-spacing: -.05em;
+}
+.not-found .venue { margin-top: 18vh; }
+.not-found h1 {
+  margin: .65rem 0 1rem;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  letter-spacing: -.05em;
+}
+.not-found p:last-child { display: flex; flex-wrap: wrap; column-gap: 1.6rem; }
+.not-found p a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
 @media (min-width: 45.01rem) and (max-width: 58rem) {
   .link-row {
     display: grid;
@@ -310,6 +357,10 @@ a:hover { text-decoration: underline 1px currentColor; }
     justify-content: start;
     column-gap: 2rem;
   }
+}
+
+@media (max-width: 64rem) {
+  .intro:has(#email-panel:not([hidden])) + .background { border-top-color: transparent; }
 }
 
 @media (max-width: 54rem) {
@@ -330,9 +381,10 @@ a:hover { text-decoration: underline 1px currentColor; }
   .tagline { font-size: clamp(1.4rem, 7.3vw, 1.6rem); }
   .role { font-size: 1.075rem; margin: .5rem auto 0; }
   .link-row { justify-content: center; margin-top: 1rem; }
+  #email-panel { right: 0; margin: .4rem auto 0; }
   .background section:first-child p { font-size: 1.125rem; }
   .background { gap: 1.8rem; }
-  .highlights a { grid-template-columns: 5.5rem 1fr auto; gap: 1.25rem; }
+  .highlights li { grid-template-columns: 5.5rem 1fr auto; gap: 1.25rem; }
   .section-heading h2 { font-size: 2rem; }
 }
 
@@ -345,11 +397,9 @@ a:hover { text-decoration: underline 1px currentColor; }
   }
   .link-row :is(a, button) { gap: .35rem; font-size: .875rem; }
   .link-row svg { width: 1.1rem; }
-  .link-row:has(#contact) { gap: 0 1rem; grid-template-columns: repeat(3, auto); text-align: center; }
-  .link-row:has(#contact) li:not(:first-child) svg { display: none; }
   .section-heading { display: block; margin: 0; }
   .domain { display: none; }
-  .highlights a { position: relative; display: block; padding: 1.5rem 0; }
+  .highlights li { display: block; padding: 1.5rem 0; }
   .highlights img { width: 3.6rem; position: absolute; top: 1rem; right: 0; }
   .highlights .external { display: none; }
   .highlights h3::after { content: "\00a0↗"; font: 1rem system-ui, sans-serif; color: var(--blue); }

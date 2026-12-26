@@ -37,18 +37,64 @@ document.addEventListener('DOMContentLoaded', () => {
   button.hidden = false;
 
   const email = document.getElementById('email');
-  email.addEventListener('click', () => {
-    const address = atob('amFubmlzLmJ1bGlhbkBjbC5jYW0uYWMudWs=');
-    const link = document.createElement('a');
-    link.href = 'mailto:' + address;
-    link.append(email.querySelector('svg'), address);
-    link.id = 'contact';
-    email.replaceWith(link);
-    link.focus({ preventScroll: true });
-  }, { once: true });
-  email.parentElement.hidden = false;
+  if (email) setupEmail(email);
   setupAnalytics();
 });
+
+function setupEmail(email) {
+  const panel = document.getElementById('email-panel');
+  const link = document.getElementById('contact');
+  const copy = document.getElementById('copy-email');
+  const status = panel.querySelector('[role="status"]');
+  let timer;
+
+  function close() {
+    panel.hidden = true;
+    email.setAttribute('aria-expanded', 'false');
+    clearTimeout(timer);
+    copy.textContent = 'Copy';
+    status.textContent = '';
+  }
+
+  email.addEventListener('click', () => {
+    if (!panel.hidden) return close();
+    const address = atob('amFubmlzLmJ1bGlhbkBjbC5jYW0uYWMudWs=');
+    link.href = 'mailto:' + address;
+    link.textContent = address;
+    panel.hidden = false;
+    email.setAttribute('aria-expanded', 'true');
+    link.focus({ preventScroll: true });
+  });
+  copy.addEventListener('click', async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(link.textContent);
+      copy.textContent = 'Copied';
+      status.textContent = 'Email address copied.';
+    } catch {
+      // Leave the address ready for manual copying if clipboard access is denied.
+      window.getSelection().selectAllChildren(link);
+      copy.textContent = 'Selected';
+      status.textContent = 'Address selected. Use your device’s Copy command.';
+    }
+    timer = setTimeout(() => {
+      copy.textContent = 'Copy';
+      status.textContent = '';
+    }, 2400);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      close();
+      email.focus({ preventScroll: true });
+    }
+  });
+  function dismiss(event) {
+    if (!panel.hidden && !email.parentElement.contains(event.target)) close();
+  }
+  document.addEventListener('click', dismiss);
+  document.addEventListener('focusin', dismiss);
+  email.parentElement.hidden = false;
+}
 
 // GoatCounter's /count endpoint accepts GET requests without a third-party script.
 function setupAnalytics() {

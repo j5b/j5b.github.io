@@ -19,12 +19,33 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Jannis Bulian, senior staff research scientist at Google DeepMind in Zürich. I help teach Gemini to think.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jannis Bulian">
+  <meta name="twitter:description" content="I help teach Gemini to think. Senior staff research scientist at Google DeepMind in Zürich.">
   <meta name="twitter:image" content="https://bulian.org/images/card.png">
   <meta name="twitter:image:alt" content="Jannis Bulian, senior staff research scientist at Google DeepMind in Zürich. I help teach Gemini to think.">
 
-  <link rel="icon" href="images/monogram.svg" type="image/svg+xml">
-  <script src="site.js"></script>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jannis Bulian",
+    "url": "https://bulian.org/",
+    "image": "https://bulian.org/picture_small.jpeg",
+    "jobTitle": "Senior staff research scientist",
+    "worksFor": { "@type": "Organization", "name": "Google DeepMind", "url": "https://deepmind.google/" },
+    "sameAs": [
+      "https://scholar.google.com/citations?user=Yq32OuIAAAAJ",
+      "https://www.linkedin.com/in/jbulian/",
+      "https://github.com/j5b"
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="images/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="images/monogram.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" sizes="180x180">
+  <script src="site.js?v=2"></script>
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 
 <body id="top">
@@ -45,10 +66,15 @@
           </p>
           <ul class="link-row">
             <li hidden>
-              <button id="email" type="button" aria-label="Email (click to reveal)" title="Show email address"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</button>
+              <button id="email" type="button" aria-expanded="false" aria-controls="email-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</button>
+              <div id="email-panel" hidden>
+                <a id="contact"></a>
+                <button id="copy-email" type="button">Copy</button>
+                <span class="sr-only" role="status"></span>
+              </div>
             </li>
             <li><a href="https://scholar.google.com/citations?user=Yq32OuIAAAAJ" data-event="Google Scholar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-1v6"/></svg>Google Scholar</a></li>
-            <li><a href="https://www.linkedin.com/in/jbulian/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill-rule="evenodd" d="M3.5 2h17A1.5 1.5 0 0 1 22 3.5v17a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 20.5v-17A1.5 1.5 0 0 1 3.5 2M5 9.5v9.4h3V9.5zm1.5-4.9a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 1 0 0-3.5m3.7 4.9v9.4h3v-4.7c0-1.7.6-2.4 1.8-2.4 1.3 0 1.5 1 1.5 2.4v4.7h3v-5.3c0-2.6-.6-4.4-3.6-4.4-1.4 0-2.4.8-2.9 1.5V9.5z"/></svg>LinkedIn</a></li>
+            <li><a href="https://www.linkedin.com/in/jbulian/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M7.3 10.2v7.1m0-10.4v.1m4 10.3v-7.1m0 3.1a2.9 2.9 0 0 1 5.8 0v4"/></svg>LinkedIn</a></li>
             <li>
               <a href="https://github.com/j5b">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -101,55 +127,47 @@
         </section>
       </div>
 
-      <section class="selected">
+      <section class="selected" id="selected">
         <div class="section-heading">
           <h2>Selected work</h2>
           <a href="https://scholar.google.com/citations?user=Yq32OuIAAAAJ" data-event="Google Scholar">All publications on Google Scholar <span aria-hidden="true">↗</span></a>
         </div>
         <ul class="highlights">
           <li>
-            <a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_v2_5_report.pdf" data-event="Gemini 2.5">
-              <img src="images/thinking.svg" alt="" width="120" height="92">
-              <div>
-                <span class="venue">Gemini Team · 2025</span>
-                <h3>Gemini 2.5</h3>
-                <p>Models that think before they answer, trained to do so with reinforcement learning. <span class="phrase">I worked on the thinking.</span></p>
-              </div>
-              <svg class="external" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            </a>
+            <img src="images/thinking.svg" alt="" width="120" height="92">
+            <div>
+              <span class="venue">Gemini Team · 2025</span>
+              <h3><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_v2_5_report.pdf" data-event="Gemini 2.5">Gemini 2.5</a></h3>
+              <p>Models that think before they answer, trained to do so with reinforcement learning. <span class="phrase">I worked on the thinking.</span></p>
+            </div>
+            <svg class="external" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
           </li>
           <li>
-            <a href="https://proceedings.mlr.press/v235/bulian24a.html" data-event="Science communication">
-              <img src="images/climate.svg" alt="" width="120" height="92">
-              <div>
-                <span class="venue">ICML · 2024</span>
-                <h3>Science communication</h3>
-                <p>I worked with researchers in science communication on how to measure and improve the way models explain complex ideas and convey uncertainty. We used climate change as a case study.</p>
-              </div>
-              <svg class="external" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            </a>
+            <img src="images/climate.svg" alt="" width="120" height="92">
+            <div>
+              <span class="venue">ICML · 2024</span>
+              <h3><a href="https://proceedings.mlr.press/v235/bulian24a.html" data-event="Science communication">Science communication</a></h3>
+              <p>I worked with researchers in science communication on how to measure and improve the way models explain complex ideas and convey uncertainty. We used climate change as a case study.</p>
+            </div>
+            <svg class="external" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
           </li>
           <li>
-            <a href="https://www.jmlr.org/papers/v24/23-0795.html" data-event="T5X and SeqIO">
-              <img src="images/layers.svg" alt="" width="120" height="92">
-              <div>
-                <span class="venue">JMLR · 2023</span>
-                <h3>T5X and SeqIO</h3>
-                <p>Two open-source libraries I helped build, used to train PaLM, UL2 and Minerva.</p>
-              </div>
-              <svg class="external" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            </a>
+            <img src="images/layers.svg" alt="" width="120" height="92">
+            <div>
+              <span class="venue">JMLR · 2023</span>
+              <h3><a href="https://www.jmlr.org/papers/v24/23-0795.html" data-event="T5X and SeqIO">T5X and SeqIO</a></h3>
+              <p>Two open-source libraries I helped build, used to train PaLM, UL2 and Minerva.</p>
+            </div>
+            <svg class="external" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
           </li>
           <li>
-            <a href="https://openreview.net/forum?id=S1CChZ-CZ" data-event="Ask the Right Questions">
-              <img src="images/rewrites.svg" alt="" width="120" height="92">
-              <div>
-                <span class="venue">ICLR · 2018 · Oral</span>
-                <h3>Ask the Right Questions</h3>
-                <p>We used reinforcement learning to teach a model to rephrase questions, rewarding it according to how well another system answered them. It learned to start almost every question with <span class="phrase">“What is name”.</span></p>
-              </div>
-              <svg class="external" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
-            </a>
+            <img src="images/rewrites.svg" alt="" width="120" height="92">
+            <div>
+              <span class="venue">ICLR · 2018 · Oral</span>
+              <h3><a href="https://openreview.net/forum?id=S1CChZ-CZ" data-event="Ask the Right Questions">Ask the Right Questions</a></h3>
+              <p>We used reinforcement learning to teach a model to rephrase questions, rewarding it according to how well another system answered them. It learned to start almost every question with <span class="phrase">“What is name”.</span></p>
+            </div>
+            <svg class="external" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
           </li>
         </ul>
       </section>
